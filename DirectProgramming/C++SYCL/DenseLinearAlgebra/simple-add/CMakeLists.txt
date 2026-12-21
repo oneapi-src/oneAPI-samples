@@ -9,7 +9,11 @@ else() # Windows
     include (Platform/Windows-Clang)
 endif()
 
-cmake_minimum_required (VERSION 3.4)
+if (CMAKE_HOST_WIN32)
+    cmake_minimum_required(VERSION 3.25)
+else()
+    cmake_minimum_required(VERSION 3.22.1)
+endif()
 
 project(VectorAdd CXX)
 
